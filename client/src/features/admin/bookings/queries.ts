@@ -5,11 +5,12 @@ import { retryUnlessRefused } from "../retry";
 import type { BookingAction } from "./bookingActionRules";
 import { toApiQuery, type BookingFilters } from "./bookingFilters";
 
-export function useAdminBookings(filters: BookingFilters) {
+export function useAdminBookings(filters: BookingFilters, enabled = true) {
   const query = toApiQuery(filters);
   return useQuery({
     queryKey: ["admin", "bookings", query], // what we ask the server, so picking a day does not refetch
     queryFn: ({ signal }) => apiFetchPage("/admin/bookings", bookingSchema, { query, signal }),
+    enabled,
     placeholderData: keepPreviousData, // keep the old list on screen while a new filter loads
     retry: retryUnlessRefused,
   });

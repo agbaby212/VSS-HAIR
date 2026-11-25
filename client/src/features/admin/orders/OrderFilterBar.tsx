@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Button } from "../../../components/ui/Button";
 import { TextField } from "../../../components/ui/FormFields";
 import { ORDER_STATUSES } from "../../../shared";
@@ -10,10 +9,6 @@ type Props = { filters: OrderFilters; onChange: (next: Partial<OrderFilters>) =>
 const OPTIONS = [{ value: "all", label: "All" }, ...ORDER_STATUSES.map((status) => ({ value: status, label: ORDER_STATUS_LABEL[status] }))] as const;
 
 export function OrderFilterBar({ filters, onChange }: Props) {
-  // The search runs when she presses Search, not on every key
-  const [text, setText] = useState(filters.q);
-  useEffect(() => setText(filters.q), [filters.q]); // keeps the box right after "Clear" or Back
-
   return (
     <div className="space-y-4">
       <fieldset>
@@ -48,11 +43,14 @@ export function OrderFilterBar({ filters, onChange }: Props) {
         className="flex flex-wrap items-end gap-3"
         onSubmit={(event) => {
           event.preventDefault();
-          onChange({ q: text.trim(), page: 1 });
+          const form = event.currentTarget;
+          const q = String(new FormData(form).get("q") ?? "").trim();
+          form.reset();
+          onChange({ q, page: 1 });
         }}
       >
         <div className="min-w-[14rem] flex-1">
-          <TextField label="Search by order number, name or phone" type="search" value={text} onChange={(event) => setText(event.target.value)} />
+          <TextField key={filters.q} label="Search by order number, name or phone" name="q" type="search" defaultValue={filters.q} />
         </div>
         <Button type="submit">Search</Button>
         {filters.q !== "" && (

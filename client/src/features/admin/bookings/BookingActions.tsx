@@ -19,6 +19,7 @@ export function BookingActions({ booking }: { booking: Booking }) {
   const [done, setDone] = useState<string | null>(null);
   const [local, setLocal] = useState(lagosLocalInput(Date.parse(booking.startAt))); // the new time, typed in Lagos time
   const [timeProblem, setTimeProblem] = useState<string | null>(null);
+  const [rescheduleMin, setRescheduleMin] = useState<string>();
 
   const buttons = availableBookingActions(booking, new Date().toISOString());
   const busy = update.isPending;
@@ -40,6 +41,7 @@ export function BookingActions({ booking }: { booking: Booking }) {
     setDone(null);
     if (button === "reschedule") {
       setTimeProblem(null);
+      setRescheduleMin(lagosLocalInput(Date.now()));
       setAsking("reschedule");
     } else if (button === "confirm_deposit" || button === "cancel" || button === "mark_no_show") {
       setAsking(button); // money, cancelling and a no-show cannot be undone, so they ask first
@@ -137,7 +139,7 @@ export function BookingActions({ booking }: { booking: Booking }) {
           <TextField
             label="New date and time (Lagos time)"
             type="datetime-local"
-            min={lagosLocalInput(Date.now())}
+            min={rescheduleMin}
             value={local}
             error={timeProblem ?? undefined}
             onChange={(event) => setLocal(event.target.value)}
