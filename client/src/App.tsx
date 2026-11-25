@@ -23,6 +23,7 @@ import StyleGuide from "./pages/StyleGuide";
 import AdminHome from "./pages/admin/AdminHome";
 import AdminLogin from "./pages/admin/AdminLogin";
 import { AdminNotFound, AdminPlaceholder } from "./pages/admin/AdminPlaceholder";
+import AdminOrders from "./pages/admin/AdminOrders";
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="order/:orderNumber" element={<OrderConfirmation />} />
           <Route path="booking/manage/:token" element={<ManageBooking />} />
           <Route path="booking/:ref" element={<BookingConfirmation />} />
+          <Route path="orders" element={<AdminOrders />} />
           <Route path="book" element={<Book />} />
           <Route path="gallery" element={<Gallery />} />
           <Route path="about" element={<About />} />
@@ -69,3 +71,4 @@ export default function App() {
     </AdminAuthProvider>
   );
 }
+

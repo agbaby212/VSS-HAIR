@@ -1,3 +1,7 @@
+import { lagosDateString } from "./lagosDate";
+const dateMedium = new Intl.DateTimeFormat("en-NG", { dateStyle: "medium", timeZone: "Africa/Lagos" });
+
+// "2026-11-24T14:00:00+01:00" becomes something like "24 Nov 2026"
 const wholeNaira = new Intl.NumberFormat("en-NG", {
   style: "currency",
   currency: "NGN",
@@ -15,16 +19,6 @@ export function naira(kobo: number): string {
   const value = kobo / 100;
   return (Number.isInteger(value) ? wholeNaira : nairaAndKobo).format(value);
 }
-const dateTime = new Intl.DateTimeFormat("en-NG", {
-  dateStyle: "medium",
-  timeStyle: "short",
-  timeZone: "Africa/Lagos", // the business runs on Lagos time (Section 3)
-});
-
-// "2026-11-23T10:12:00+01:00" becomes something like "23 Nov 2026, 10:12 am"
-export function formatDateTime(iso: string): string {
-  return dateTime.format(new Date(iso));
-}
 const timeOnly = new Intl.DateTimeFormat("en-NG", { timeStyle: "short", timeZone: "Africa/Lagos" });
 const dateLong = new Intl.DateTimeFormat("en-NG", { dateStyle: "full", timeZone: "Africa/Lagos" });
 
@@ -36,4 +30,13 @@ export function formatTime(iso: string): string {
 // "2026-12-02" becomes something like "Wednesday, 2 December 2026". Noon avoids any midnight edge case
 export function formatDateLong(date: string): string {
   return dateLong.format(new Date(`${date}T12:00:00+01:00`));
+}
+
+export function formatDateShort(iso: string): string {
+  return dateMedium.format(new Date(iso));
+}
+
+// ...becomes something like "Tuesday, 24 November 2026, 2:00 pm". Always Lagos time
+export function formatDateTime(iso: string): string {
+  return `${formatDateLong(lagosDateString(Date.parse(iso)))}, ${formatTime(iso)}`;
 }
