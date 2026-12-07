@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { isWhatsappUrl, messageFromWhatsappUrl } from "./whatsapp";
+import { isWhatsappUrl, messageFromWhatsappUrl, whatsappChatUrl } from "./whatsapp";
+
+describe("whatsappChatUrl", () => {
+  it("builds a valid chat link with an optional message", () => {
+    expect(isWhatsappUrl(whatsappChatUrl())).toBe(true);
+    expect(isWhatsappUrl(whatsappChatUrl("Hello VSS Hair"))).toBe(true);
+    expect(new URL(whatsappChatUrl("Hello VSS Hair")).searchParams.get("text")).toBe("Hello VSS Hair");
+  });
+});
 
 describe("isWhatsappUrl", () => {
   it("accepts a wa.me chat link", () => {
