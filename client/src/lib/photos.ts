@@ -4,22 +4,20 @@ export type SitePhoto = { src?: string; alt: string; width: number; height: numb
 
 const photo = (alt: string, size: number, src?: string): SitePhoto => ({ src, alt, width: size, height: size });
 
-// To add a real photo: copy the file into client/public/photos/, then set src to "/photos/<file>".
-// Then rewrite the alt text so it describes what the photo REALLY shows.
-// Leave src empty and the sand placeholder shows instead.
+// Static photos are stored in client/public/images and served from /images.
 export const photos = {
   hero: {
-    main: photo("A client smiling in a long, wavy wig", 800 /* src: "/photos/hero-main.webp" */),
-    detail: photo("A close-up of a smooth lace hairline", 600 /* src: "/photos/hero-detail.webp" */),
-    bridal: photo("A bride with soft, natural makeup", 600 /* src: "/photos/hero-bridal.webp" */),
+    main: photo("Three body-wave hair bundles", 800, "/images/body-wave-bundle.jpg"),
+    detail: photo("A lace frontal with straight hair", 600, "/images/cat-frontals-closures.jpg"),
+    bridal: photo("A burgundy wig on a mannequin", 600, "/images/cat-wigs.jpg"),
   },
   // Category circles sit next to a text label, so their alt is empty (the label already names the link).
   // A screen reader would otherwise say the same thing twice.
   categories: {
-    bundles: photo("", 400),
-    frontals_closures: photo("", 400),
-    wigs: photo("", 400),
-    extensions: photo("", 400),
+    bundles: photo("", 400, "/images/cat-bundles.jpg"),
+    frontals_closures: photo("", 400, "/images/cat-frontals-closures.jpg"),
+    wigs: photo("", 400, "/images/cat-wigs.jpg"),
+    extensions: photo("", 400, "/images/cat-extensions.jpg"),
     hair_care: photo("", 400),
   } satisfies Record<Product["category"], SitePhoto>,
   bridalBand: photo("A bride in her finished wedding look", 800),
