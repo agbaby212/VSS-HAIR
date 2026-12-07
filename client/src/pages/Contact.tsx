@@ -21,9 +21,11 @@ export default function Contact() {
 
       <section aria-labelledby="visit-title" className="mt-12">
         <h2 id="visit-title" className="text-3xl">Visit us</h2>
-        <p className="mt-3">{settings?.business.address ?? "..."}</p>
-        <p className="mt-1">Opening hours: {settings?.business.hoursText ?? "..."}</p>
-        <p className="mt-3 max-w-prose text-sm">[REPLACE] Add a landmark or simple directions so a new customer can find the salon.</p>
+        <p className="mt-3">{settings?.business.address ?? "Benin City, Edo State"}</p>
+        <p className="mt-1">Opening hours: 8am – 6pm</p>
+        <p className="mt-3 max-w-prose text-sm">
+          Landmark: Just before Total Filling Station after Ekae Market.
+        </p>
       </section>
 
       <section aria-labelledby="help-title" className="mt-10">
@@ -51,7 +53,9 @@ export default function Contact() {
 
       <section aria-labelledby="social-title" className="mt-10">
         <h2 id="social-title" className="text-3xl">Follow us</h2>
-        <p className="mt-3">[REPLACE] Instagram, TikTok or Facebook links, with the exact account names.</p>
+        <p className="mt-3">
+          Instagram &amp; TikTok: <span className="font-medium">@vsshair</span>
+        </p>
       </section>
     </div>
   );
