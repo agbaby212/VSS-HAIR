@@ -8,9 +8,9 @@ import { CartProvider } from "./context/CartProvider";
 import "./styles/index.css";
 import "./lib/zodMessages";
 
-// Only when VITE_USE_MOCKS="true". The mock must be ready before the first request
+// Mocks are for local development only and must be ready before the first request.
 async function enableMocks(): Promise<void> {
-  if (import.meta.env.VITE_USE_MOCKS !== "true") return;
+  if (!import.meta.env.DEV || import.meta.env.VITE_USE_MOCKS !== "true") return;
   const { worker } = await import("./mocks/browser");
   await worker.start({
     onUnhandledFrame: "bypass", // fonts, images and Vite's own files pass through untouched
