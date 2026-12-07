@@ -104,7 +104,7 @@ export default function StyleGuide() {
       <Section title="Buttons">
         <div className="flex flex-wrap items-center gap-4">
           <Button>Add to bag</Button>
-          <Button variant="secondary">Track my order</Button>
+          <Button variant="secondary">Chat on WhatsApp</Button>
           <Button size="lg">Send order on WhatsApp</Button>
           <Button loading loadingText="Sending order">
             Send order on WhatsApp

@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { isWhatsappUrl, messageFromWhatsappUrl } from "./whatsapp";
+import { isWhatsappUrl, messageFromWhatsappUrl, ownerWhatsappUrl } from "./whatsapp";
+
+describe("ownerWhatsappUrl", () => {
+  it("uses the owner's WhatsApp URL", () => {
+    expect(ownerWhatsappUrl()).toBe("https://wa.me/2348079055526");
+  });
+
+  it("encodes a prefilled message", () => {
+    expect(ownerWhatsappUrl("Book a salon visit")).toBe("https://wa.me/2348079055526?text=Book%20a%20salon%20visit");
+  });
+});
 
 describe("isWhatsappUrl", () => {
   it("accepts a wa.me chat link", () => {

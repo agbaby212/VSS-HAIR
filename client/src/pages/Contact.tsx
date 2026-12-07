@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { buttonClasses } from "../components/ui/buttonClasses";
 import { usePublicSettings } from "../features/shop/queries";
-import { whatsappChatUrl } from "../lib/whatsapp";
+import { ownerWhatsappUrl } from "../lib/whatsapp";
 
 export default function Contact() {
   const { data: settings } = usePublicSettings();
@@ -11,7 +11,7 @@ export default function Contact() {
       <h1 className="text-4xl">Contact us</h1>
       <p className="mt-2 max-w-prose text-lg">The fastest way to reach us is WhatsApp.</p>
       <a
-        href={whatsappChatUrl("Hello VSS Hair, I have a question.")}
+        href={ownerWhatsappUrl("Hello VSS Hair, I have a question.")}
         target="_blank"
         rel="noopener noreferrer"
         className={`${buttonClasses({ size: "lg" })} mt-5`}
@@ -30,9 +30,7 @@ export default function Contact() {
         <h2 id="help-title" className="text-3xl">Orders and bookings</h2>
         <ul className="mt-3 space-y-2">
           <li>
-            Already ordered?{" "}
-            <Link to="/track" className="text-gold-deep underline underline-offset-4">Track your order</Link> with your order number and phone
-            number.
+            Already ordered? Message the owner on WhatsApp with your order number for an update.
           </li>
           <li>Need to change a booking? Use the link in your booking message to reschedule or cancel.</li>
           <li>

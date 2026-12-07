@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import { formatDuration } from "../../features/booking/serviceUtils";
 import { naira } from "../../lib/format";
+import { ownerWhatsappUrl } from "../../lib/whatsapp";
 import type { Package } from "../../shared";
 import { buttonClasses } from "../ui/buttonClasses";
 
@@ -18,9 +18,15 @@ export function PackagePanel({ pack }: { pack: Package }) {
         {formatDuration(pack.durationMin)}. {pack.homeEligible ? "At the salon or at your place." : "At the salon only."}
       </p>
       <p className="mt-4 font-display text-3xl text-gold-deep">{naira(pack.priceKobo)}</p>
-      <Link to={`/book?package=${pack.id}`} aria-label={`Book ${pack.name}`} className={`${buttonClasses()} mt-4 self-start`}>
+      <a
+        href={ownerWhatsappUrl(`Hello VSS Hair, I would like to book the ${pack.name} package.`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Book ${pack.name}`}
+        className={`${buttonClasses()} mt-4 self-start`}
+      >
         Book
-      </Link>
+      </a>
     </li>
   );
 }

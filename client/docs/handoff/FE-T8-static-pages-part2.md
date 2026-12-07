@@ -1,6 +1,6 @@
 # FE-T8: Static pages
 
-Purpose: the public information pages (Services and Bridal, Delivery and Returns, Contact, Gallery, About, FAQ), plus pickup wording on order tracking (CCR-3).
+Purpose: the public information pages (Services and Bridal, Delivery and Returns, Contact, Gallery, About, FAQ).
 
 ## What was built
 - Routes `services`, `delivery`, `contact`, `gallery`, `about`, `faq`
@@ -11,19 +11,17 @@ Purpose: the public information pages (Services and Bridal, Delivery and Returns
 - `lib/gallery.ts` (gallery list, `parseGalleryCategory`, `filterGallery`), `features/gallery/Lightbox.tsx`
 - `features/faq/faqItems.tsx` (`faqGroups(settings)`)
 - `components/ui/ChipGroup.tsx`, `lib/useScrollToHash.ts`
-- CCR-3: `trackedOrderSchema.fulfilment`, `CONTRACT_VERSION` `1.1.0`, `statusLabel(status, fulfilment)` in `orderStatus.ts`
 
 ## How other parts use it
 - Services for the booking wizard: `const { data } = useServices()` returns `{ services, packages }`. `useTravelZones()` returns the home-visit areas. Book links already use `/book?service=<id>` and `/book?package=<id>`: FE-T9 must read those parameters
 - `formatDuration(minutes)` gives "1 hr 30 min". `splitServices(services)` gives `{ groups, bridal }`
 - Link to a section of the Services page: `/services#bridal` or `/services#home-visits` (scrolls after the data loads)
 - `ChipGroup<T>` for any row of filter buttons (`label`, `options`, `value`, `onChange`)
-- `statusLabel(status, fulfilment)` for customer status words (pickup says "Ready for pickup" and "Collected")
 - To add a gallery photo: copy the file to `client/public/photos/`, set `src` in `lib/gallery.ts`, and fix the alt text
 - FAQ and About read the same public settings the booking and checkout use (hold hours, deposit percent, notice hours, cancellation policy)
 
 ## How to test it
-`npm run test`, then the checklists in both task files. For tracking, use the `set(status, extra)` console helper from FE-T7.
+`npm run test`, then the checklists in both task files.
 
 ## Assumptions and known limitations
 - Gallery has no photos yet (sand circles). It is a plain list in `lib/gallery.ts`, not an admin screen and not in the contract

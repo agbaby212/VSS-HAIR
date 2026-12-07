@@ -10,7 +10,6 @@ const link = "text-gold-deep underline underline-offset-4";
 // Every number comes from the public settings. Before they load, the sentences still read fine
 export function faqGroups(settings?: PublicSettings): FaqGroup[] {
   const orderHold = settings ? `${settings.orderHoldHours} hours` : "a set time";
-  const bookingHold = settings ? `${settings.bookingHoldHours} hours` : "a set time";
   const bridalHold = settings ? `${settings.bridalHoldHours} hours` : "a set time";
   const deposit = settings ? `${settings.deposit.bridalPercent}% deposit` : "deposit";
   const notice = settings ? `${settings.minNoticeHoursHome} hours` : "enough time";
@@ -64,16 +63,12 @@ export function faqGroups(settings?: PublicSettings): FaqGroup[] {
       title: "Delivery and pickup",
       items: [
         {
-          id: "track",
-          question: "How do I track my order?",
+          id: "order-updates",
+          question: "How do I get updates about my order?",
           answer: (
             <p>
-              Open{" "}
-              <Link to="/track" className={link}>
-                Track an order
-              </Link>{" "}
-              and enter your order number and the phone number you used. You see if your order is awaiting payment, paid, processing, shipped or
-              delivered, and the courier number when we have it.
+              Message the owner in your WhatsApp order conversation and include your order number. She will confirm your payment and share delivery
+              updates there.
             </p>
           ),
         },
@@ -118,9 +113,8 @@ export function faqGroups(settings?: PublicSettings): FaqGroup[] {
           question: "How do I book an appointment?",
           answer: (
             <p>
-              Choose a service or package, then a date and time, and say if you want the salon or a home visit. Press Send booking on WhatsApp to
-              send it to the owner. We hold your time for {bookingHold} while she confirms it. If it is not confirmed in that time, the time goes back
-              on offer.
+              Message the owner on WhatsApp with the service or package you want, your preferred date and time, and whether you want a salon or home
+              visit. She will confirm availability and the next steps with you there.
             </p>
           ),
         },

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { whatsappChatUrl } from "../../lib/whatsapp";
+import { ownerWhatsappUrl, whatsappChatUrl } from "../../lib/whatsapp";
 
 // Same height on every item (3.5rem = 56px) so the bar is easy to hit with a thumb
 const item = "flex min-h-[3.5rem] flex-1 items-center justify-center font-medium";
@@ -20,9 +20,14 @@ export function MobileBar() {
           </NavLink>
         </li>
         <li className="flex flex-1">
-          <NavLink to="/book" className={`${item} bg-gold text-espresso`}>
+          <a
+            href={ownerWhatsappUrl("Hello VSS Hair, I would like to book an appointment.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${item} bg-gold text-espresso`}
+          >
             Book
-          </NavLink>
+          </a>
         </li>
         <li className="flex flex-1">
           <a

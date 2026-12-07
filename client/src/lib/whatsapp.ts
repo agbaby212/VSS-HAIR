@@ -1,5 +1,10 @@
-// A plain chat link, used by the footer and the mobile bar.
-// Order and booking messages are NOT built here: the server builds those (Section 3).
+// Submitted order and booking messages are server-built; this is for direct chat enquiries.
+const OWNER_WHATSAPP_URL = "https://wa.me/2348079055526";
+
+export function ownerWhatsappUrl(text?: string): string {
+  return text ? `${OWNER_WHATSAPP_URL}?text=${encodeURIComponent(text)}` : OWNER_WHATSAPP_URL;
+}
+
 export function whatsappChatUrl(text?: string): string {
   const number = import.meta.env.VITE_WHATSAPP_NUMBER; // digits only, like 234XXXXXXXXXX
   const base = `https://wa.me/${number}`;

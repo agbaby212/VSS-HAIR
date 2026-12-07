@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkoutSchema, phoneSchema, trackOrderSchema } from "./index";
+import { checkoutSchema, phoneSchema } from "./index";
 
 const variantId = "11111111-1111-4111-8111-111111111111";
 
@@ -30,12 +30,5 @@ describe("checkoutSchema", () => {
 
   it("rejects an empty bag", () => {
     expect(checkoutSchema.safeParse({ ...base, fulfilment: "pickup", items: [] }).success).toBe(false);
-  });
-});
-
-describe("trackOrderSchema", () => {
-  it("upper-cases the order number", () => {
-    const result = trackOrderSchema.parse({ orderNumber: " vss-10482 ", phone: "08012345678" });
-    expect(result.orderNumber).toBe("VSS-10482");
   });
 });

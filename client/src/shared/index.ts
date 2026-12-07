@@ -27,8 +27,6 @@ export const checkoutSchema = z.object({
 }).refine((v) => v.fulfilment === "pickup" || (v.state && v.city && v.address),
   { message: "Delivery needs a state, city and address", path: ["address"] });
 
-export const trackOrderSchema = z.object({ orderNumber: z.string().trim().toUpperCase(), phone: phoneSchema });
-
 export const createBookingSchema = z.object({
   serviceId: z.string().uuid().optional(),
   packageId: z.string().uuid().optional(),
@@ -153,18 +151,6 @@ export const createOrderResponseSchema = z.object({
   whatsappUrl: z.string().url(), // built by the server, never by the browser
 });
 
-// Tracking is public, so it returns the minimum: no phone, no address
-export const trackedOrderSchema = z.object({
-  orderNumber: z.string(),
-  status: z.enum(ORDER_STATUSES),
-  fulfilment: z.enum(["delivery", "pickup"]),
-  createdAt: isoDateTime,
-  paidAt: isoDateTime.nullable(),
-  totalKobo: kobo,
-  courierTracking: z.string().nullable(),
-  items: z.array(orderItemSchema),
-});
-
 // Services and bookings
 export const SERVICE_CATEGORIES = ["hair","bridal","makeup","nails_feet"] as const;
 
@@ -278,7 +264,6 @@ export const uploadResponseSchema = z.object({ url: z.string().url() });
 /* ------------------------------------------------------------------ */
 
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
-export type TrackOrderInput = z.infer<typeof trackOrderSchema>;
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;
 export type AdminLoginInput = z.infer<typeof adminLoginSchema>;
 
@@ -288,7 +273,6 @@ export type DeliveryZone = z.infer<typeof deliveryZoneSchema>;
 export type OrderItem = z.infer<typeof orderItemSchema>;
 export type Order = z.infer<typeof orderSchema>;
 export type CreateOrderResponse = z.infer<typeof createOrderResponseSchema>;
-export type TrackedOrder = z.infer<typeof trackedOrderSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type Package = z.infer<typeof packageSchema>;
 export type ServicesResponse = z.infer<typeof servicesResponseSchema>;

@@ -6,7 +6,7 @@ import { messageFromWhatsappUrl } from "../features/booking/bookingView";
 import { useManagedBooking } from "../features/booking/queries";
 import { loadConfirmation, readConfirmationState, saveConfirmation } from "../lib/confirmationStore";
 import { useNoIndex } from "../lib/useNoIndex";
-import { whatsappChatUrl } from "../lib/whatsapp";
+import { ownerWhatsappUrl, whatsappChatUrl } from "../lib/whatsapp";
 
 const linkClass = "text-gold-deep underline underline-offset-4";
 const buttonClass = "inline-flex min-h-[2.75rem] items-center justify-center bg-cocoa px-6 text-ivory";
@@ -114,9 +114,14 @@ export default function BookingConfirmation() {
       )}
 
       <p className="mt-10">
-        <Link to="/book" className={linkClass}>
+        <a
+          href={ownerWhatsappUrl("Hello VSS Hair, I would like to book another appointment.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
           Book another appointment
-        </Link>
+        </a>
       </p>
     </div>
   );

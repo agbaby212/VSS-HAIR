@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { buttonClasses } from "../ui/buttonClasses";
 import { LogoBadge } from "./LogoBadge";
 import { helpLinks, mainLinks } from "./navLinks";
 import { useCart } from "../../context/useCart";
+import { ownerWhatsappUrl } from "../../lib/whatsapp";
 
 // NavLink knows the current page, so we can mark it (it also sets aria-current for screen readers)
 function navClass({ isActive }: { isActive: boolean }): string {
@@ -36,9 +37,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <NavLink to="/track" className={(state) => `${navClass(state)} hidden xl:inline`}>
-            Track an order
-          </NavLink>
           <NavLink
             to="/cart"
             className={navClass}
@@ -46,12 +44,14 @@ export function Header() {
           >
             Bag{count > 0 ? ` (${count})` : ""}
           </NavLink>
-          <Link
-            to="/book"
+          <a
+            href={ownerWhatsappUrl("Hello VSS Hair, I would like to book an appointment.")}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`${buttonClasses({ variant: "gold" })} hidden lg:inline-flex`}
           >
             Book appointment
-          </Link>
+          </a>
           <button
             type="button"
             className="min-h-[2.75rem] rounded-full border-2 border-gold px-4 text-ivory lg:hidden"

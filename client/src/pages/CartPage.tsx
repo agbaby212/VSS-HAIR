@@ -6,6 +6,7 @@ import { BagLine } from "../features/checkout/BagLine";
 import { canCheckout, subtotalKobo } from "../features/checkout/bagCheck";
 import { useBagLines } from "../features/checkout/useBagLines";
 import { naira } from "../lib/format";
+import { ownerWhatsappUrl } from "../lib/whatsapp";
 
 export default function CartPage() {
   const { items, setQty, removeItem } = useCart();
@@ -18,7 +19,14 @@ export default function CartPage() {
         <p className="mt-3 max-w-prose">Choose some hair or book an appointment, and it will wait for you here.</p>
         <div className="mt-6 flex flex-wrap gap-4">
           <Link to="/shop" className={buttonClasses({ size: "lg" })}>Shop hair</Link>
-          <Link to="/book" className={buttonClasses({ variant: "secondary", size: "lg" })}>Book appointment</Link>
+          <a
+            href={ownerWhatsappUrl("Hello VSS Hair, I would like to book an appointment.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClasses({ variant: "secondary", size: "lg" })}
+          >
+            Book appointment
+          </a>
         </div>
       </section>
     );

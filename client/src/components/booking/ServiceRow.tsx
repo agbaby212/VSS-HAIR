@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import { formatDuration } from "../../features/booking/serviceUtils";
 import { naira } from "../../lib/format";
+import { ownerWhatsappUrl } from "../../lib/whatsapp";
 import type { Service } from "../../shared";
 import { buttonClasses } from "../ui/buttonClasses";
 
@@ -17,9 +17,15 @@ export function ServiceRow({ service }: { service: Service }) {
       <div className="flex items-center gap-4">
         <p className="font-display text-xl text-gold-deep">{naira(service.priceKobo)}</p>
         {/* The visible word "Book" is inside the longer spoken label, as accessibility rules ask */}
-        <Link to={`/book?service=${service.id}`} aria-label={`Book ${service.name}`} className={buttonClasses({ variant: "secondary" })}>
+        <a
+          href={ownerWhatsappUrl(`Hello VSS Hair, I would like to book ${service.name}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Book ${service.name}`}
+          className={buttonClasses({ variant: "secondary" })}
+        >
           Book
-        </Link>
+        </a>
       </div>
     </li>
   );

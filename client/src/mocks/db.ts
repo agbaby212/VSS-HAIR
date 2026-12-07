@@ -1,5 +1,5 @@
 import type {
-  Booking, CheckoutInput, CreateBookingInput, Order, PageMeta, Product, Slot, TrackedOrder, TravelZone, Variant,
+  Booking, CheckoutInput, CreateBookingInput, Order, PageMeta, Product, Slot, TravelZone, Variant,
 } from "../shared";
 import { MockApiError } from "./errors";
 import { createSeed } from "./seed";
@@ -158,21 +158,6 @@ export function createOrder(input: CheckoutInput, now: Date = new Date()): Order
   state.orders.unshift(order);
   state.orderLines[order.id] = lines.map((l) => ({ variantId: l.variant.id, qty: l.qty }));
   return order;
-}
-
-export function trackOrder(orderNumber: string, phone: string): TrackedOrder | null {
-  const order = state.orders.find((o) => o.orderNumber === orderNumber && o.customerPhone === phone);
-  if (!order) return null;
-  return {
-    orderNumber: order.orderNumber,
-    status: order.status,
-    fulfilment: order.fulfilment,
-    createdAt: order.createdAt,
-    paidAt: order.paidAt,
-    totalKobo: order.totalKobo,
-    courierTracking: order.courierTracking,
-    items: order.items,
-  };
 }
 
 // Frees stock and slots whose payment time ran out. Safe to call many times: each hold is freed once
