@@ -14,7 +14,8 @@ const options: { value: GalleryCategory | undefined; label: string }[] = [
 export default function Gallery() {
   const [params, setParams] = useSearchParams();
   const category = parseGalleryCategory(params.get("type"));
-  const items = filterGallery(GALLERY_ITEMS, category);
+  const availableItems = GALLERY_ITEMS.filter((item) => item.photo.src && (!item.before || item.before.src));
+  const items = filterGallery(availableItems, category);
   const [open, setOpen] = useState<number | null>(null); // index in the filtered list
 
   function choose(next: GalleryCategory | undefined) {

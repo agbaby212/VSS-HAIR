@@ -9,14 +9,14 @@ export default function About() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <div className="grid items-center gap-8 md:grid-cols-[1fr_16rem]">
+      <div className={`grid items-center gap-8 ${photos.about.src ? "md:grid-cols-[1fr_16rem]" : ""}`}>
         <div>
           <h1 className="text-4xl">About VSS Hair</h1>
           <p className="mt-3 max-w-prose text-lg">
             VSS Hair sells hair and offers hair, bridal and beauty services in {settings?.business.city ?? "[Benin City]"}.
           </p>
         </div>
-        <Photo {...photos.about} shape="circle" rings={2} className="mx-auto w-48 md:w-full" />
+        {photos.about.src && <Photo {...photos.about} shape="circle" rings={2} className="mx-auto w-48 md:w-full" />}
       </div>
 
       <section aria-labelledby="story-title" className="mt-12">

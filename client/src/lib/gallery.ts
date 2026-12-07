@@ -27,16 +27,16 @@ export function filterGallery(items: GalleryItem[], category: GalleryCategory | 
   return category ? items.filter((item) => item.category === category) : items;
 }
 
-// To add a real photo: copy the file into client/public/photos/ and set src to "/photos/<file>".
+// To add a real photo: copy it into client/public/images/ and set src to "/images/<file>".
 // Then rewrite alt so it describes what the photo REALLY shows.
 // Only use photos of clients who agreed to be shown (see the [REPLACE] list).
 // Titles are placeholders that match the idea of each photo. Rename them to match the real photos.
-function look(id: string, category: GalleryCategory, title: string, pair = false): GalleryItem {
+function look(id: string, category: GalleryCategory, title: string, pair = false, src?: string): GalleryItem {
   return {
     id,
     category,
     title,
-    photo: { alt: pair ? `${title}, after` : title },
+    photo: { src, alt: pair ? `${title}, after` : title },
     ...(pair ? { before: { alt: `${title}, before` } } : {}),
   };
 }
@@ -53,5 +53,5 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   look("braids-cornrows", "braids", "Cornrows"),
   look("nails-manicure", "nails", "Manicure"),
   look("nails-pedicure", "nails", "Pedicure"),
-  look("nails-art", "nails", "Nail art"),
+  look("nails-art", "nails", "Nail art", false, "/images/nails-acrylics.jpg"),
 ];

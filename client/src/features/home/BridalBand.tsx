@@ -12,7 +12,9 @@ export function BridalBand() {
   return (
     <section aria-labelledby="bridal-title" className="on-dark mt-12 bg-espresso text-ivory">
       <div className="foil-divider" />
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-[1fr_auto]">
+      <div
+        className={`mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 ${photos.bridalBand.src ? "md:grid-cols-[1fr_auto]" : ""}`}
+      >
         <div>
           <h2 id="bridal-title" className="text-3xl sm:text-4xl">
             Bridal bookings
@@ -25,7 +27,7 @@ export function BridalBand() {
             Book bridal date
           </Link>
         </div>
-        <Photo {...photos.bridalBand} shape="circle" rings={2} className="mx-auto w-64 md:w-80" />
+        {photos.bridalBand.src && <Photo {...photos.bridalBand} shape="circle" rings={2} className="mx-auto w-64 md:w-80" />}
       </div>
       <div className="foil-divider" />
     </section>
