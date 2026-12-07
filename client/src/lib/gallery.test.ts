@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { GALLERY_ITEMS, filterGallery, parseGalleryCategory } from "./gallery";
+import {
+  GALLERY_ITEMS,
+  filterGallery,
+  filterGalleryWithPhotos,
+  parseGalleryCategory,
+} from "./gallery";
 
 describe("parseGalleryCategory", () => {
   it("accepts our four categories", () => {
@@ -23,6 +28,16 @@ describe("filterGallery", () => {
     const braids = filterGallery(GALLERY_ITEMS, "braids");
     expect(braids.length).toBeGreaterThan(0);
     expect(braids.every((item) => item.category === "braids")).toBe(true);
+  });
+});
+
+describe("filterGalleryWithPhotos", () => {
+  it("omits missing photos and before-and-after pairs that reuse one photo", () => {
+    const available = filterGalleryWithPhotos(GALLERY_ITEMS);
+
+    expect(available).toHaveLength(9);
+    expect(available.every((item) => item.photo.src)).toBe(true);
+    expect(available.every((item) => !item.before || item.before.src !== item.photo.src)).toBe(true);
   });
 });
 

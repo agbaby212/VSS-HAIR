@@ -2,7 +2,7 @@ import { photos } from "../../lib/photos";
 import { Photo } from "../ui/Photo";
 
 export function HeroCircles() {
-  const { main, detail, wig } = photos.hero;
+  const { main, detail, bridal } = photos.hero;
   return (
     // A square box: the percentages below then keep the same overlap at every screen size
     <div className="relative mx-auto aspect-square w-full max-w-[32rem]">
@@ -17,7 +17,7 @@ export function HeroCircles() {
         <Photo {...detail} shape="circle" rings={1} className="w-full" />
       </div>
       <div className="settle absolute bottom-0 right-[2%] w-[42%]" style={{ animationDelay: "240ms" }}>
-        <Photo {...wig} shape="circle" rings={1} className="w-full" />
+        <Photo {...bridal} shape="circle" rings={1} className="w-full" />
       </div>
     </div>
   );

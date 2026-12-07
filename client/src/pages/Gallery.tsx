@@ -3,7 +3,14 @@ import { useSearchParams } from "react-router-dom";
 import { ChipGroup } from "../components/ui/ChipGroup";
 import { Photo } from "../components/ui/Photo";
 import { Lightbox } from "../features/gallery/Lightbox";
-import { GALLERY_CATEGORIES, GALLERY_ITEMS, filterGallery, parseGalleryCategory, type GalleryCategory } from "../lib/gallery";
+import {
+  GALLERY_CATEGORIES,
+  GALLERY_ITEMS,
+  filterGallery,
+  filterGalleryWithPhotos,
+  parseGalleryCategory,
+  type GalleryCategory,
+} from "../lib/gallery";
 import { whatsappChatUrl } from "../lib/whatsapp";
 
 const options: { value: GalleryCategory | undefined; label: string }[] = [
@@ -14,7 +21,7 @@ const options: { value: GalleryCategory | undefined; label: string }[] = [
 export default function Gallery() {
   const [params, setParams] = useSearchParams();
   const category = parseGalleryCategory(params.get("type"));
-  const availableItems = GALLERY_ITEMS.filter((item) => item.photo.src && (!item.before || item.before.src));
+  const availableItems = filterGalleryWithPhotos(GALLERY_ITEMS);
   const items = filterGallery(availableItems, category);
   const [open, setOpen] = useState<number | null>(null); // index in the filtered list
 

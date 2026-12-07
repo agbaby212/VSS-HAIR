@@ -4,6 +4,8 @@ import { buttonClasses } from "../components/ui/buttonClasses";
 import { usePublicSettings } from "../features/shop/queries";
 import { photos } from "../lib/photos";
 
+const FOUNDER_IMAGE_URL = "https://i.pinimg.com/1200x/0e/f1/11/0ef11133a072eb537f74ec6b9114b586.jpg";
+
 export default function About() {
   const { data: settings } = usePublicSettings();
 
@@ -26,6 +28,18 @@ export default function About() {
           <p className="mt-3">[REPLACE] One or two lines about who she loves to work for (brides, busy professionals, everyone).</p>
         </div>
       </section>
+
+      <div className="mt-8 flex justify-center">
+        <Photo
+          src={FOUNDER_IMAGE_URL}
+          alt="Victory, founder and lead stylist of VSS Hair"
+          width={600}
+          height={600}
+          shape="circle"
+          rings={2}
+          className="w-48 sm:w-56"
+        />
+      </div>
 
       <section aria-labelledby="how-title" className="mt-12">
         <h2 id="how-title" className="text-3xl">How we work</h2>
