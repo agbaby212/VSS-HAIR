@@ -36,9 +36,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <NavLink to="/track" className={(state) => `${navClass(state)} hidden xl:inline`}>
-            Track an order
-          </NavLink>
           <NavLink
             to="/cart"
             className={navClass}

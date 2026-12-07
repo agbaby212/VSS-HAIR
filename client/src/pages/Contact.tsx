@@ -30,9 +30,16 @@ export default function Contact() {
         <h2 id="help-title" className="text-3xl">Orders and bookings</h2>
         <ul className="mt-3 space-y-2">
           <li>
-            Already ordered?{" "}
-            <Link to="/track" className="text-gold-deep underline underline-offset-4">Track your order</Link> with your order number and phone
-            number.
+            Already ordered? Message the owner on{" "}
+            <a
+              href={whatsappChatUrl("Hello VSS Hair, I would like an update on my order.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold-deep underline underline-offset-4"
+            >
+              WhatsApp
+            </a>{" "}
+            with your order number for an update.
           </li>
           <li>Need to change a booking? Use the link in your booking message to reschedule or cancel.</li>
           <li>

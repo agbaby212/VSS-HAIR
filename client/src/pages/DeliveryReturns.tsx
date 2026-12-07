@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { StateFeeChecker } from "../features/shop/StateFeeChecker";
 import { usePublicSettings } from "../features/shop/queries";
 
@@ -15,10 +14,7 @@ export default function DeliveryReturns() {
           <li>At checkout, choose Delivery and your state. You see the fee and the estimated time before you send your order.</li>
           <li>Send your order to us on WhatsApp. The owner replies with her account details.</li>
           <li>Pay by bank transfer. She marks your order paid and gets it ready.</li>
-          <li>
-            When it ships, the courier tracking number shows on the{" "}
-            <Link to="/track" className="text-gold-deep underline underline-offset-4">tracking page</Link>.
-          </li>
+          <li>When it ships, the owner will share the courier tracking number with you on WhatsApp.</li>
         </ol>
       </section>
 

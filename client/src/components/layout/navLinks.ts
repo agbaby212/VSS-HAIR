@@ -7,7 +7,6 @@ export const mainLinks = [
 ] as const;
 
 export const helpLinks = [
-  { to: "/track", label: "Track an order" },
   { to: "/delivery", label: "Delivery and returns" },
   { to: "/faq", label: "FAQ" },
 ] as const;

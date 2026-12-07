@@ -1,10 +1,10 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { OrderItems } from "../components/shop/OrderItems";
 import { buttonClasses } from "../components/ui/buttonClasses";
 import { CopyButton } from "../components/ui/CopyButton";
 import { loadLastOrder } from "../features/checkout/lastOrder";
 import { formatDateTime, naira } from "../lib/format";
-import { isWhatsappUrl, messageFromWhatsappUrl } from "../lib/whatsapp";
+import { isWhatsappUrl, messageFromWhatsappUrl, whatsappChatUrl } from "../lib/whatsapp";
 
 export default function OrderConfirmation() {
   const { orderNumber = "" } = useParams();
@@ -15,10 +15,15 @@ export default function OrderConfirmation() {
     return (
       <section className="mx-auto max-w-6xl px-4 py-16">
         <h1 className="text-4xl">We cannot show that order here</h1>
-        <p className="mt-3 max-w-prose">Use your order number and the phone number you gave us to check on it.</p>
-        <Link to="/track" className={`${buttonClasses()} mt-6`}>
-          Track an order
-        </Link>
+        <p className="mt-3 max-w-prose">Contact the owner on WhatsApp with your order number for help.</p>
+        <a
+          href={whatsappChatUrl("Hello VSS Hair, I need help with my order.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${buttonClasses()} mt-6`}
+        >
+          Contact us on WhatsApp
+        </a>
       </section>
     );
   }
@@ -37,7 +42,7 @@ export default function OrderConfirmation() {
           Order number
         </h2>
         <p className="mt-1 font-display text-4xl text-gold-deep">{order.orderNumber}</p>
-        <p className="mt-2">Keep this number. With your phone number, it lets you track your order.</p>
+        <p className="mt-2">Keep this number and share it with the owner on WhatsApp if you need an update.</p>
       </section>
 
       <section aria-labelledby="steps-title" className="mt-8">
@@ -47,7 +52,7 @@ export default function OrderConfirmation() {
         <ol className="mt-3 list-decimal space-y-2 pl-5">
           <li>Open WhatsApp and send the message below.</li>
           <li>Wait for the owner's reply with her account details.</li>
-          <li>Pay by bank transfer. She marks your order paid and you can follow it on the tracking page.</li>
+          <li>Pay by bank transfer. She marks your order paid and can share updates with you on WhatsApp.</li>
         </ol>
         {order.holdExpiresAt && (
           <p className="mt-3">
@@ -65,9 +70,6 @@ export default function OrderConfirmation() {
           </a>
         )}
         {message && <CopyButton text={message} label="Copy message" />}
-        <Link to={`/track?order=${encodeURIComponent(order.orderNumber)}`} className="inline-flex min-h-[2.75rem] items-center text-gold-deep underline underline-offset-4">
-          Track this order
-        </Link>
       </div>
 
       {message && (

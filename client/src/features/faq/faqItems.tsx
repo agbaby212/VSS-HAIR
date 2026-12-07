@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { PublicSettings } from "../../shared";
+import { whatsappChatUrl } from "../../lib/whatsapp";
 
 export type FaqItem = { id: string; question: string; answer: ReactNode };
 export type FaqGroup = { title: string; items: FaqItem[] };
@@ -64,16 +65,15 @@ export function faqGroups(settings?: PublicSettings): FaqGroup[] {
       title: "Delivery and pickup",
       items: [
         {
-          id: "track",
-          question: "How do I track my order?",
+          id: "order-update",
+          question: "How do I get an update on my order?",
           answer: (
             <p>
-              Open{" "}
-              <Link to="/track" className={link}>
-                Track an order
-              </Link>{" "}
-              and enter your order number and the phone number you used. You see if your order is awaiting payment, paid, processing, shipped or
-              delivered, and the courier number when we have it.
+              Send the owner your order number on{" "}
+              <a href={whatsappChatUrl()} target="_blank" rel="noopener noreferrer" className={link}>
+                WhatsApp
+              </a>{" "}
+              and she can update you on payment, delivery, and courier details.
             </p>
           ),
         },
